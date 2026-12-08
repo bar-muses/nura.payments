@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оплата услуг</title>
+<meta name="claude:search" content="Одностраничный сайт для приёма онлайн-оплаты услуг через Робокассу. Клиент нажимает кнопку оплаты, а после оплаты видит страницу с суммой и номером заказа. Внутри есть публичная оферта, условия возврата и политика конфиденциальности. Светлый спокойный дизайн с карточкой-квитанцией.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: спокойный, надёжный, деловой — как хороший банковский сервис
+   IDEA: кассовая квитанция — страница ведёт себя как чек
+   PICTURE: большая карточка-квитанция с кнопкой оплаты и перфорацией
+   COLOUR and TYPE: ice #dff1f7, ink #06222e, акцент pink #ff2e7e; Space Grotesk + Inter
+   LAYOUT: шапка, квитанция по центру, шаги, контакты, подвал с документами */
+#pay{--bg:#dff1f7;--ink:#06222e;--card:#ffffff;--soft:#5b7682;--line:#c6dde5;--acc:#ff2e7e;--ok:#0f8a5f;--bad:#c4314b}
+@media (prefers-color-scheme:dark){#pay{--bg:#06222e;--ink:#e6f3f7;--card:#0d3141;--soft:#93b2bd;--line:#1d4a5c}}
+:root[data-theme=light] #pay{--bg:#dff1f7;--ink:#06222e;--card:#fff;--soft:#5b7682;--line:#c6dde5}
+:root[data-theme=dark] #pay{--bg:#06222e;--ink:#e6f3f7;--card:#0d3141;--soft:#93b2bd;--line:#1d4a5c}
+#pay,#pay *{box-sizing:border-box;min-width:0}
+body{margin:0}
+#pay{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh;overflow-x:clip}
+#pay h1,#pay h2,#pay h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+#pay a{color:inherit}
+#pay .wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+#pay .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:14px;font:600 17px/1 Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+#pay .btn:focus-visible,#pay a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+#pay .btn-main{background:var(--acc);color:#fff;box-shadow:0 10px 24px -10px var(--acc)}
+#pay .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+#pay .view{display:none}#pay .view.on{display:block}
+@media (prefers-reduced-motion:reduce){#pay *,#pay *::before,#pay *::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="pay">
+
+<style>
+#pay header{padding:22px 0}
+#pay header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#pay .brand{font:700 18px "Space Grotesk",sans-serif;text-decoration:none}
+#pay .brand span{color:var(--soft);font-weight:500}
+#pay .lang{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+#pay .lang button{background:none;border:0;color:var(--soft);font:600 14px Inter,sans-serif;padding:8px 12px;min-height:40px;cursor:pointer}
+#pay .lang button.on{background:var(--ink);color:var(--bg)}
+</style>
+<header><div class="wrap">
+  <a class="brand" href="#" data-go="home" id="brandName">Кубанычбек Нура <span>· оплата услуг</span></a>
+  <div class="lang" role="group" aria-label="Язык"><button data-lang="ru" class="on">RU</button><button data-lang="en">EN</button></div>
+</div></header>
+
+<!-- ГЛАВНАЯ -->
+<section class="view on" id="v-home">
+<style>
+#pay .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:center;padding-top:clamp(16px,4vw,48px);padding-bottom:clamp(40px,6vw,72px)}
+#pay .hero h1{font-size:clamp(34px,5vw,52px)}
+#pay .hero p.lead{color:var(--soft);font-size:17px;max-width:30em;margin:18px 0 0}
+#pay .ticket{background:var(--card);border-radius:22px;box-shadow:0 30px 60px -30px rgba(6,34,46,.45);position:relative}
+#pay .ticket .top{padding:28px 28px 22px}
+#pay .ticket .lbl{font-size:13px;color:var(--soft)}
+#pay .ticket .who{font:700 24px "Space Grotesk",sans-serif;margin:4px 0 18px}
+#pay .row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px dashed var(--line);font-size:15px}
+#pay .row b{font-weight:600;text-align:right}
+#pay .perf{height:22px;position:relative;margin:0 14px;border-top:2px dashed var(--line)}
+#pay .perf::before,#pay .perf::after{content:"";position:absolute;top:-12px;width:24px;height:24px;border-radius:50%;background:var(--bg)}
+#pay .perf::before{left:-26px}#pay .perf::after{right:-26px}
+#pay .ticket .bot{padding:4px 28px 28px}
+#pay .ticket .btn{width:100%}
+#pay .ticket .fine{font-size:13px;color:var(--soft);margin:12px 0 0;text-align:center}
+#pay .methods{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+#pay .chip{font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+@media(max-width:760px){#pay .hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){#pay .ticket .top{padding:22px 20px 18px}#pay .ticket .bot{padding:4px 20px 22px}#pay .row{font-size:14px}#pay .hero p.lead{font-size:16px}}
+</style>
+<div class="wrap hero">
+  <div>
+    <h1 data-t="h1">Оплата услуг онлайн</h1>
+    <p class="lead" data-t="lead">Оплатите услугу, о которой вы договорились с менеджером. Принимаем оплату из России и из других стран — чек придёт на ваш email.</p>
+    <div class="methods"><span class="chip">Карты РФ</span><span class="chip">СБП</span><span class="chip">SberPay</span><span class="chip">Visa</span><span class="chip">Mastercard</span></div>
+  </div>
+  <div class="ticket" aria-label="Квитанция">
+    <div class="top">
+      <div class="lbl" data-t="recv">Получатель платежа</div>
+      <div class="who" id="tWho">Кубанычбек Нура</div>
+      <div class="row"><span data-t="r1">Из России</span><b data-t="r1v">Карта РФ или СБП</b></div>
+      <div class="row"><span data-t="r2">Из других стран</span><b data-t="r2v">«Иностранная карта»</b></div>
+      <div class="row"><span data-t="r3">Сумма</span><b data-t="r3v">согласована с менеджером</b></div>
+      <div class="row"><span data-t="r4">Чек</span><b data-t="r4v">на ваш email</b></div>
+    </div>
+    <div class="perf" aria-hidden="true"></div>
+    <div class="bot">
+      <a class="btn btn-main" id="payBtn" href="#" data-t="pay">Перейти к оплате →</a>
+      <p class="fine" data-t="fine">Оплата через защищённый сервис Robokassa. Нажимая кнопку, вы принимаете условия <a href="#oferta" data-go="oferta">публичной оферты</a>.</p>
+    </div>
+  </div>
+</div>
+
+<style>
+#pay .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:clamp(40px,6vw,72px)}
+#pay .step{background:var(--card);border-radius:18px;padding:22px}
+#pay .step .n{font:700 30px "Space Grotesk",sans-serif;color:var(--acc)}
+#pay .step h3{font-size:19px;margin:6px 0 6px}
+#pay .step p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:760px){#pay .steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap">
+  <h2 style="font-size:clamp(26px,3.5vw,34px);margin-bottom:20px" data-t="howT">Как проходит оплата</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3 data-t="s1">Нажмите «Перейти к оплате»</h3><p data-t="s1p">Откроется защищённая страница Robokassa.</p></div>
+    <div class="step"><div class="n">2</div><h3 data-t="s2">Введите сумму и выберите способ</h3><p data-t="s2p">Из-за рубежа выберите «Иностранная карта». Банк спишет сумму с конвертацией.</p></div>
+    <div class="step"><div class="n">3</div><h3 data-t="s3">Получите чек</h3><p data-t="s3p">Кассовый чек придёт на email, а менеджер свяжется с вами.</p></div>
+  </div>
+</div>
+
+<style>
+#pay .contact{background:var(--ink);color:var(--bg);padding:clamp(32px,5vw,56px) 0}
+#pay .contact .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+#pay .contact h2{font-size:clamp(24px,3vw,32px)}
+#pay .contact p{margin:6px 0 0;opacity:.75}
+#pay .contact .btns{display:flex;gap:10px;flex-wrap:wrap}
+#pay .contact .btn{background:var(--bg);color:var(--ink)}
+</style>
+<div class="contact"><div class="wrap">
+  <div><h2 data-t="qT">Вопросы по оплате?</h2><p data-t="qP">Напишите нам — ответим и поможем.</p></div>
+  <div class="btns" id="cBtns"></div>
+</div></div>
+</section>
+
+<!-- ДОКУМЕНТЫ И СТАТУСЫ -->
+<style>
+#pay .doc{max-width:760px;margin:0 auto;padding:clamp(16px,4vw,40px) max(5vw,16px) clamp(48px,7vw,80px)}
+#pay .doc .back{display:inline-block;margin-bottom:18px;color:var(--soft);text-decoration:none;font-weight:500}
+#pay .doc article{background:var(--card);border-radius:20px;padding:clamp(22px,4vw,44px)}
+#pay .doc h1{font-size:clamp(26px,4vw,36px);margin-bottom:6px}
+#pay .doc h3{font-size:18px;margin:26px 0 8px}
+#pay .doc p,#pay .doc li{font-size:15.5px}
+#pay .doc .ed{color:var(--soft);font-size:14px;margin:0 0 8px}
+#pay .status{text-align:center}
+#pay .status .ic{width:76px;height:76px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;color:#fff;font:700 38px "Space Grotesk",sans-serif}
+#pay .status p.sub{color:var(--soft);max-width:28em;margin:12px auto 22px}
+#pay .status .row{max-width:380px;margin:0 auto;text-align:left}
+#pay .status .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+</style>
+<section class="view" id="v-doc"><div class="doc"><a class="back" href="#" data-go="home" data-t="back">← На главную</a><article id="docBody"></article></div></section>
+
+<style>
+#pay footer{border-top:1px solid var(--line);padding:26px 0 34px;font-size:14px;color:var(--soft)}
+#pay footer .wrap{display:flex;justify-content:space-between;gap:16px 28px;flex-wrap:wrap}
+#pay footer nav{display:flex;gap:8px 20px;flex-wrap:wrap}
+#pay footer nav a{color:var(--ink);font-weight:500}
+</style>
+<footer><div class="wrap">
+  <div id="req"></div>
+  <nav><a href="#oferta" data-go="oferta">Публичная оферта</a><a href="#vozvrat" data-go="vozvrat">Условия возврата</a><a href="#policy" data-go="policy">Политика конфиденциальности</a></nav>
+</div></footer>
+
+</div>
+<script>
+{
+/* ======== ЗАПОЛНИТЕ ЭТИ ДАННЫЕ ======== */
+const C = {
+  name:     "Кубанычбек Нура",           // имя в шапке и в квитанции
+  status:   "ИП «Bar.Muses»",             // ИП / самозанятая / ТОО
+  fio:      "Кубанычбек кызы Нуржулдыз",  // ФИО полностью, как в документах
+  inn:      "ИИН: 910808001202",          // номер налогоплательщика
+  country:  "Республики Казахстан",       // законодательство какой страны
+  address:  "г. Астана, ул. Туркестан, 16", // адрес регистрации
+  email:    "knurzhyldyz@gmail.com",
+  phone:    "+7 705 134 58 58",
+  whatsapp: "77029932597",                // номер для WhatsApp, только цифры
+  telegram: "",                           // ник без @, можно оставить пустым
+  payUrl:   "",                           // многоразовая ссылка Робокассы (после модерации)
+  date:     "08.12.2026"                  // дата редакции документов
+};
+/* ====================================== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const E = {}; for (const k in C) E[k] = esc(C[k]);
+const who = `${E.status} ${E.fio}, ${E.inn}`;
+const site = esc(location.origin + location.pathname);
+
+$("#brandName").innerHTML = `${E.name} <span>· оплата услуг</span>`;
+$("#tWho").textContent = C.name;
+$("#req").innerHTML = `${E.status} ${E.fio} · ${E.inn}<br>${E.address} · ${E.email} · ${E.phone}`;
+
+const wa = C.whatsapp ? `https://wa.me/${encodeURIComponent(C.whatsapp)}` : "";
+const tg = C.telegram ? `https://t.me/${encodeURIComponent(C.telegram)}` : "";
+$("#cBtns").innerHTML = (wa ? `<a class="btn" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : "") +
+  (tg ? `<a class="btn" href="${tg}" target="_blank" rel="noopener">Telegram</a>` : "") +
+  `<span style="align-self:center;opacity:.8">${E.email}</span>`;
+
+const pay = $("#payBtn");
+if (C.payUrl) { pay.href = C.payUrl; pay.target = "_blank"; pay.rel = "noopener"; }
+else pay.addEventListener("click", e => { e.preventDefault(); pay.textContent = "Ссылка на оплату скоро появится"; });
+
+const DOCS = {
+oferta: `<h1>Публичная оферта</h1><p class="ed">на оказание информационно-консультационных услуг · редакция от ${E.date}</p>
+<h3>1. Общие положения</h3>
+<p>1.1. ${who} (далее — Исполнитель) предлагает любому дееспособному лицу (далее — Заказчик) заключить договор на условиях настоящей оферты.</p>
+<p>1.2. Оферта размещена по адресу ${site}. Акцептом оферты является оплата услуг. С момента оплаты договор считается заключённым.</p>
+<p>1.3. Договор регулируется законодательством ${E.country}.</p>
+<h3>2. Предмет договора</h3>
+<p>2.1. Исполнитель оказывает Заказчику информационно-консультационные услуги: консультации, онлайн-обучение, сопровождение и иные услуги, согласованные сторонами (далее — Услуги).</p>
+<p>2.2. Состав, формат, сроки и стоимость Услуг согласовываются сторонами индивидуально в переписке до оплаты.</p>
+<p>2.3. Исполнитель не гарантирует достижение Заказчиком конкретного результата, так как он зависит от действий самого Заказчика.</p>
+<h3>3. Стоимость и порядок оплаты</h3>
+<p>3.1. Стоимость Услуг согласовывается с Заказчиком до оплаты.</p>
+<p>3.2. Оплата производится онлайн через платёжный сервис Robokassa банковской картой, через СБП или другими доступными способами.</p>
+<p>3.3. Обязательство по оплате считается исполненным с момента поступления средств Исполнителю. Кассовый чек направляется на email Заказчика.</p>
+<h3>4. Права и обязанности сторон</h3>
+<p>4.1. Исполнитель обязуется оказать Услуги в согласованном объёме и сроки.</p>
+<p>4.2. Заказчик обязуется оплатить Услуги, указать достоверные контактные данные и не передавать полученные материалы третьим лицам.</p>
+<p>4.3. Исполнитель вправе переносить дату и время оказания Услуг, заранее уведомив Заказчика.</p>
+<h3>5. Интеллектуальная собственность</h3>
+<p>5.1. Материалы, предоставленные в рамках Услуг, принадлежат Исполнителю. Их копирование, распространение и перепродажа без согласия Исполнителя запрещены.</p>
+<h3>6. Возврат средств</h3>
+<p>6.1. Порядок возврата описан в разделе <a href="#vozvrat" data-go="vozvrat">«Условия возврата»</a>, который является частью настоящей оферты.</p>
+<h3>7. Ответственность</h3>
+<p>7.1. Исполнитель не несёт ответственности за результаты применения Заказчиком полученной информации, а также за сбои в работе интернета, платёжных систем и оборудования Заказчика.</p>
+<p>7.2. Споры решаются путём переговоров. Претензии направляются на ${E.email}, срок ответа — 10 рабочих дней.</p>
+<h3>8. Реквизиты Исполнителя</h3>
+<p>${E.status} ${E.fio}<br>${E.inn}<br>Адрес: ${E.address}<br>Email: ${E.email}<br>Телефон: ${E.phone}</p>`,
+
+vozvrat: `<h1>Условия возврата</h1><p class="ed">редакция от ${E.date}</p><ol>
+<li>Заказчик вправе отказаться от Услуг и получить полный возврат, если оказание Услуг ещё не началось.</li>
+<li>Если Услуги оказаны частично, возвращается стоимость неоказанной части.</li>
+<li>Запрос на возврат направляется в течение 14 календарных дней с даты оплаты на ${E.email}. Укажите ФИО, дату и сумму платежа, контакт, указанный при оплате, и причину возврата.</li>
+<li>Заявка рассматривается в течение 10 рабочих дней. Деньги возвращаются тем же способом и на ту же карту или счёт, с которых была оплата.</li>
+<li>Срок зачисления средств зависит от банка Заказчика.</li></ol>
+<p>Контакты для возврата: ${E.email}, ${E.phone}</p>`,
+
+policy: `<h1>Политика конфиденциальности</h1><p class="ed">редакция от ${E.date}</p><ol>
+<li>Оператор персональных данных — ${who} (далее — Оператор).</li>
+<li>Оператор обрабатывает данные, которые пользователь сообщает сам: имя, email, телефон, а также сведения об оплате (дата, сумма, назначение платежа).</li>
+<li>Данные карты вводятся на защищённой странице платёжного сервиса Robokassa. Оператор их не получает и не хранит.</li>
+<li>Данные используются для связи с пользователем, оказания услуг, отправки кассового чека и выполнения требований законодательства ${E.country}.</li>
+<li>Оператор не передаёт данные третьим лицам, кроме платёжного сервиса Robokassa и случаев, предусмотренных законом.</li>
+<li>Оплачивая услуги или оставляя контакты, пользователь даёт согласие на обработку своих персональных данных на этих условиях.</li>
+<li>Для уточнения или удаления своих данных напишите на ${E.email}.</li></ol>`
+};
+
+/* Данные, которые Робокасса передаёт в адресе после оплаты */
+const q = new URLSearchParams(location.search + "&" + location.hash.replace(/^#[^?&]*[?&]?/, ""));
+const sum = q.get("OutSum"), inv = q.get("InvId");
+const fmt = v => { const n = Number(v); return isNaN(n) ? v : n.toLocaleString("ru-RU", {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
+const rows = (sum ? `<div class="row"><span>Сумма</span><b>${esc(fmt(sum))}</b></div>` : "") +
+  (inv ? `<div class="row"><span>Номер заказа</span><b>${esc(inv)}</b></div>` : "") +
+  `<div class="row"><span>Получатель</span><b>${E.name}</b></div>` +
+  `<div class="row"><span>Дата</span><b>${new Date().toLocaleDateString("ru-RU")}</b></div>`;
+const waBtn = wa ? `<a class="btn btn-main" href="${wa}" target="_blank" rel="noopener">Написать в WhatsApp</a>` : "";
+
+DOCS.success = `<div class="status"><div class="ic" style="background:var(--ok)">✓</div>
+<h1>Оплата прошла успешно!</h1><p class="sub">Спасибо! Кассовый чек отправлен на ваш email. В ближайшее время с вами свяжется менеджер.</p>
+${rows}<div class="btns">${waBtn}<a class="btn btn-ghost" href="#" data-go="home">На главную</a></div></div>`;
+DOCS.fail = `<div class="status"><div class="ic" style="background:var(--bad)">!</div>
+<h1>Оплата не прошла</h1><p class="sub">Деньги не списаны. Попробуйте ещё раз или напишите нам — поможем.</p>
+<div class="btns"><a class="btn btn-main" href="#" data-go="home">Повторить оплату</a>${wa ? `<a class="btn btn-ghost" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}</div></div>`;
+
+function route() {
+  const m = (location.hash + location.search).match(/(?:#|page=)(oferta|vozvrat|policy|success|fail)/);
+  const page = m ? m[1] : "home";
+  $("#v-home").classList.toggle("on", page === "home");
+  $("#v-doc").classList.toggle("on", page !== "home");
+  if (page !== "home") $("#docBody").innerHTML = DOCS[page];
+  $("#v-doc .back").style.display = (page === "success" || page === "fail") ? "none" : "";
+  window.scrollTo(0, 0);
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-go]"); if (!a) return;
+  e.preventDefault();
+  const g = a.dataset.go;
+  try { history.replaceState(null, "", location.pathname + (g === "home" ? "" : "#" + g)); } catch (err) { location.hash = g === "home" ? "" : g; }
+  route();
+});
+window.addEventListener("hashchange", route);
+route();
+
+/* Английская версия главной */
+const EN = {h1:"Online payment",lead:"Pay for the service you agreed on with your manager. We accept payments from Russia and abroad — the receipt will be sent to your email.",
+recv:"Payee",r1:"From Russia",r1v:"Russian card or SBP",r2:"From other countries",r2v:"“Foreign card”",r3:"Amount",r3v:"as agreed with manager",r4:"Receipt",r4v:"to your email",
+pay:"Proceed to payment →",fine:"Secure payment via Robokassa. By clicking the button you accept the public offer.",howT:"How it works",
+s1:"Click “Proceed to payment”",s1p:"A secure Robokassa page will open.",s2:"Enter the amount and choose a method",s2p:"From abroad, choose “Foreign card”. Your bank will convert the amount.",
+s3:"Get your receipt",s3p:"The receipt is sent to your email and the manager will contact you.",qT:"Questions about payment?",qP:"Message us — we will help.",back:"← Home"};
+const RU = {}; document.querySelectorAll("#pay [data-t]").forEach(el => RU[el.dataset.t] = el.innerHTML);
+document.querySelectorAll("#pay [data-lang]").forEach(b => b.addEventListener("click", () => {
+  const L = b.dataset.lang === "en" ? EN : RU;
+  document.querySelectorAll("#pay [data-lang]").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("#pay [data-t]").forEach(el => { if (L[el.dataset.t] != null) el.innerHTML = L[el.dataset.t]; });
+}));
+}
+</script>
+</body>
+</html>
