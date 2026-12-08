@@ -44,7 +44,7 @@ body{margin:0}
 #pay .lang button.on{background:var(--ink);color:var(--bg)}
 </style>
 <header><div class="wrap">
-  <a class="brand" href="#" data-go="home" id="brandName">Кубанычбек Нура <span>· оплата услуг</span></a>
+  <a class="brand" href="#" data-go="home" id="brandName">Нура <span>· оплата услуг</span></a>
   <div class="lang" role="group" aria-label="Язык"><button data-lang="ru" class="on">RU</button><button data-lang="en">EN</button></div>
 </div></header>
 
@@ -80,7 +80,7 @@ body{margin:0}
   <div class="ticket" aria-label="Квитанция">
     <div class="top">
       <div class="lbl" data-t="recv">Получатель платежа</div>
-      <div class="who" id="tWho">Кубанычбек Нура</div>
+      <div class="who" id="tWho">Нура</div>
       <div class="row"><span data-t="r1">Из России</span><b data-t="r1v">Карта РФ или СБП</b></div>
       <div class="row"><span data-t="r2">Из других стран</span><b data-t="r2v">«Иностранная карта»</b></div>
       <div class="row"><span data-t="r3">Сумма</span><b data-t="r3v">согласована с менеджером</b></div>
@@ -158,10 +158,10 @@ body{margin:0}
 {
 /* ======== ЗАПОЛНИТЕ ЭТИ ДАННЫЕ ======== */
 const C = {
-  name:     "Кубанычбек Нура",           // имя в шапке и в квитанции
+  name:     "Нура",                      // имя в шапке и в квитанции
   status:   "ИП «Bar.Muses»",             // ИП / самозанятая / ТОО
-  fio:      "Кубанычбек кызы Нуржулдыз",  // ФИО полностью, как в документах
-  inn:      "ИИН: 910808001202",          // номер налогоплательщика
+  fio:      "",                           // ФИО полностью (пусто = не показывать)
+  inn:      "",                           // ИИН/БИН (пусто = не показывать)
   country:  "Республики Казахстан",       // законодательство какой страны
   address:  "г. Астана, ул. Туркестан, 16", // адрес регистрации
   email:    "knurzhyldyz@gmail.com",
@@ -176,12 +176,13 @@ const C = {
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const E = {}; for (const k in C) E[k] = esc(C[k]);
-const who = `${E.status} ${E.fio}, ${E.inn}`;
+const ID = [`${E.status} ${E.fio}`.trim(), E.inn].filter(Boolean);
+const who = ID.join(", ");
 const site = esc(location.origin + location.pathname);
 
 $("#brandName").innerHTML = `${E.name} <span>· оплата услуг</span>`;
 $("#tWho").textContent = C.name;
-$("#req").innerHTML = `${E.status} ${E.fio} · ${E.inn}<br>${E.address} · ${E.email} · ${E.phone}`;
+$("#req").innerHTML = `${ID.join(" · ")}<br>${E.address} · ${E.email} · ${E.phone}`;
 
 const wa = C.whatsapp ? `https://wa.me/${encodeURIComponent(C.whatsapp)}` : "";
 const tg = C.telegram ? `https://t.me/${encodeURIComponent(C.telegram)}` : "";
@@ -219,7 +220,7 @@ oferta: `<h1>Публичная оферта</h1><p class="ed">на оказан
 <p>7.1. Исполнитель не несёт ответственности за результаты применения Заказчиком полученной информации, а также за сбои в работе интернета, платёжных систем и оборудования Заказчика.</p>
 <p>7.2. Споры решаются путём переговоров. Претензии направляются на ${E.email}, срок ответа — 10 рабочих дней.</p>
 <h3>8. Реквизиты Исполнителя</h3>
-<p>${E.status} ${E.fio}<br>${E.inn}<br>Адрес: ${E.address}<br>Email: ${E.email}<br>Телефон: ${E.phone}</p>`,
+<p>${ID.join("<br>")}<br>Адрес: ${E.address}<br>Email: ${E.email}<br>Телефон: ${E.phone}</p>`,
 
 vozvrat: `<h1>Условия возврата</h1><p class="ed">редакция от ${E.date}</p><ol>
 <li>Заказчик вправе отказаться от Услуг и получить полный возврат, если оказание Услуг ещё не началось.</li>
