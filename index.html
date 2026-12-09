@@ -95,6 +95,26 @@ body{margin:0}
 </div>
 
 <style>
+#pay .prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:14px}
+#pay .price{background:var(--card);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px}
+#pay .price h3{font-size:19px}
+#pay .price .kzt{font:700 21px "Space Grotesk",sans-serif;color:var(--acc);white-space:nowrap}
+#pay .price .alt{color:var(--soft);font-size:14px}
+#pay .price p{margin:4px 0 0;color:var(--soft);font-size:15px}
+#pay .pnote{color:var(--soft);font-size:14px;margin:0 0 clamp(40px,6vw,64px);max-width:46em}
+@media(max-width:760px){#pay .prices{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap">
+  <h2 style="font-size:clamp(26px,3.5vw,34px);margin-bottom:20px" data-t="prT">Услуги и стоимость</h2>
+  <div class="prices">
+    <div class="price"><h3 data-t="p1">Онлайн-консультации</h3><div class="kzt" data-t="p1k">от 1 500 до 100 000 ₸</div><div class="alt">≈ 270 – 17 700 ₽ · ≈ $3 – $220</div><p data-t="p1p">Стоимость зависит от темы и длительности.</p></div>
+    <div class="price"><h3 data-t="p2">Обучение и курсы</h3><div class="kzt" data-t="p2k">от 2 000 до 1 000 000 ₸</div><div class="alt">≈ 350 – 177 000 ₽ · ≈ $4 – $2 200</div><p data-t="p2p">Стоимость зависит от программы и формата.</p></div>
+    <div class="price"><h3 data-t="p3">Сопровождение и ведение проектов</h3><div class="kzt" data-t="p3k">от 300 000 ₸</div><div class="alt">≈ от 53 100 ₽ · ≈ от $660</div><p data-t="p3p">Итоговая стоимость зависит от объёма проекта — напишите нам, чтобы обсудить.</p></div>
+  </div>
+  <p class="pnote" data-t="pnote">Итоговая сумма согласовывается с менеджером до оплаты. Суммы в рублях и долларах указаны приблизительно, по текущему курсу; при оплате банк пересчитает их по своему курсу.</p>
+</div>
+
+<style>
 #pay .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:clamp(40px,6vw,72px)}
 #pay .step{background:var(--card);border-radius:18px;padding:22px}
 #pay .step .n{font:700 30px "Space Grotesk",sans-serif;color:var(--acc)}
@@ -160,8 +180,8 @@ body{margin:0}
 const C = {
   name:     "Нура",                      // имя в шапке и в квитанции
   status:   "ИП «Bar.Muses»",             // ИП / самозанятая / ТОО
-  fio:      "",                           // ФИО полностью (пусто = не показывать)
-  inn:      "",                           // ИИН/БИН (пусто = не показывать)
+  fio:      "Кубанычбек кызы Нуржулдыз",  // ФИО — только в оферте и политике
+  inn:      "ИИН 910808001202",           // ИИН — только в оферте и политике
   country:  "Республики Казахстан",       // законодательство какой страны
   address:  "г. Астана, ул. Туркестан, 16", // адрес регистрации
   email:    "knurzhyldyz@gmail.com",
@@ -182,7 +202,7 @@ const site = esc(location.origin + location.pathname);
 
 $("#brandName").innerHTML = `${E.name} <span>· оплата услуг</span>`;
 $("#tWho").textContent = C.name;
-$("#req").innerHTML = `${ID.join(" · ")}<br>${E.address} · ${E.email} · ${E.phone}`;
+$("#req").innerHTML = `${E.status}<br>${E.address} · ${E.email} · ${E.phone}`;
 
 const wa = C.whatsapp ? `https://wa.me/${encodeURIComponent(C.whatsapp)}` : "";
 const tg = C.telegram ? `https://t.me/${encodeURIComponent(C.telegram)}` : "";
@@ -192,7 +212,7 @@ $("#cBtns").innerHTML = (wa ? `<a class="btn" href="${wa}" target="_blank" rel="
 
 const pay = $("#payBtn");
 if (C.payUrl) { pay.href = C.payUrl; pay.target = "_blank"; pay.rel = "noopener"; }
-else pay.addEventListener("click", e => { e.preventDefault(); pay.textContent = "Ссылка на оплату скоро появится"; });
+else if (wa) { pay.href = wa + "?text=" + encodeURIComponent("Здравствуйте! Хочу оплатить услугу."); pay.target = "_blank"; pay.rel = "noopener"; }
 
 const DOCS = {
 oferta: `<h1>Публичная оферта</h1><p class="ed">на оказание информационно-консультационных услуг · редакция от ${E.date}</p>
@@ -281,7 +301,11 @@ const EN = {h1:"Online payment",lead:"Pay for the service you agreed on with you
 recv:"Payee",r1:"From Russia",r1v:"Russian card or SBP",r2:"From other countries",r2v:"“Foreign card”",r3:"Amount",r3v:"as agreed with manager",r4:"Receipt",r4v:"to your email",
 pay:"Proceed to payment →",fine:"Secure payment via Robokassa. By clicking the button you accept the public offer.",howT:"How it works",
 s1:"Click “Proceed to payment”",s1p:"A secure Robokassa page will open.",s2:"Enter the amount and choose a method",s2p:"From abroad, choose “Foreign card”. Your bank will convert the amount.",
-s3:"Get your receipt",s3p:"The receipt is sent to your email and the manager will contact you.",qT:"Questions about payment?",qP:"Message us — we will help.",back:"← Home"};
+s3:"Get your receipt",s3p:"The receipt is sent to your email and the manager will contact you.",prT:"Services and prices",p1:"Online consultations",p1k:"from 1,500 to 100,000 ₸",p1p:"Price depends on the topic and duration.",
+p2:"Training and courses",p2k:"from 2,000 to 1,000,000 ₸",p2p:"Price depends on the program and format.",
+p3:"Project support and management",p3k:"from 300,000 ₸",p3p:"The final price depends on the project scope — message us to discuss.",
+pnote:"The final amount is agreed with the manager before payment. Ruble and dollar amounts are approximate; your bank will convert at its own rate.",
+qT:"Questions about payment?",qP:"Message us — we will help.",back:"← Home"};
 const RU = {}; document.querySelectorAll("#pay [data-t]").forEach(el => RU[el.dataset.t] = el.innerHTML);
 document.querySelectorAll("#pay [data-lang]").forEach(b => b.addEventListener("click", () => {
   const L = b.dataset.lang === "en" ? EN : RU;
