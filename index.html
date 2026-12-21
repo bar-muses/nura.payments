@@ -45,7 +45,7 @@ body{margin:0}
 </style>
 <header><div class="wrap">
   <a class="brand" href="#" data-go="home" id="brandName">Нура <span>· оплата услуг</span></a>
-  <div class="lang" role="group" aria-label="Язык"><button data-lang="ru" class="on">RU</button><button data-lang="en">EN</button></div>
+  <div class="lang" role="group" aria-label="Язык"><button data-lang="ru" class="on">RU</button><button data-lang="kk">KZ</button><button data-lang="en">EN</button></div>
 </div></header>
 
 <!-- ГЛАВНАЯ -->
@@ -75,7 +75,7 @@ body{margin:0}
   <div>
     <h1 data-t="h1">Оплата услуг онлайн</h1>
     <p class="lead" data-t="lead">Выберите программу и оплатите её онлайн. Принимаем оплату из России и из других стран — чек придёт на ваш email.</p>
-    <div class="methods"><span class="chip">Карты РФ</span><span class="chip">СБП</span><span class="chip">SberPay</span><span class="chip">Visa</span><span class="chip">Mastercard</span></div>
+    <div class="methods"><span class="chip" data-t="chip">Карты РФ</span><span class="chip">СБП</span><span class="chip">SberPay</span><span class="chip">Visa</span><span class="chip">Mastercard</span></div>
   </div>
   <div class="ticket" aria-label="Квитанция">
     <div class="top">
@@ -180,7 +180,7 @@ body{margin:0}
 </style>
 <footer><div class="wrap">
   <div id="req"></div>
-  <nav><a href="#oferta" data-go="oferta">Публичная оферта</a><a href="#vozvrat" data-go="vozvrat">Условия возврата</a><a href="#policy" data-go="policy">Политика конфиденциальности</a></nav>
+  <nav><a href="#oferta" data-go="oferta" data-t="f1">Публичная оферта</a><a href="#vozvrat" data-go="vozvrat" data-t="f2">Условия возврата</a><a href="#policy" data-go="policy" data-t="f3">Политика конфиденциальности</a></nav>
 </div></footer>
 
 </div>
@@ -210,9 +210,9 @@ const ID = [`${E.status} ${E.fio}`.trim(), E.inn].filter(Boolean);
 const who = ID.join(", ");
 const site = esc(location.origin + location.pathname);
 
-$("#brandName").innerHTML = `${E.name} <span>· оплата услуг</span>`;
+$("#brandName").innerHTML = `${E.name} <span data-t="bsub">· оплата услуг</span>`;
 $("#tWho").textContent = C.name;
-$("#req").innerHTML = `${E.status}<br>${E.address} · ${E.email} · ${E.phone}`;
+$("#req").innerHTML = `${E.status}<br>${E.address} · ${E.email}`;
 
 const wa = C.whatsapp ? `https://wa.me/${encodeURIComponent(C.whatsapp)}` : "";
 const tg = C.telegram ? `https://t.me/${encodeURIComponent(C.telegram)}` : "";
@@ -317,10 +317,24 @@ recv:"Payee",r1:"From Russia",r1v:"Russian card or SBP",r2:"From other countries
 pay:"Proceed to payment →",fine:"Secure payment via Robokassa. By clicking the button you accept the public offer.",howT:"How it works",
 s1:"Click “Proceed to payment”",s1p:"A secure Robokassa page will open.",s2:"Enter the amount and choose a method",s2p:"From abroad, choose “Foreign card”. Your bank will convert the amount.",
 s3:"Get your receipt",s3p:"The receipt is sent to your email and the manager will contact you.",prT:"Programs and prices",buy:"Pay",p1:"Trading course",p1p:"<li>5-day intensive trading course</li><li>2 months of practice with Nura and her team</li><li>Weekly live trades</li><li>Access to private channels</li><li>Access to course materials — 2 months</li>",p1d:"The training is educational and is not investment advice.",p2:"Storytelling: Stories warm-up",p2p:"<li>Online course on warming up your audience through Stories</li><li>How to build storytelling that leads to sales</li><li>Course access — 1 month</li>",p3:"“Method” — training for network entrepreneurs",p3p:"<li>Access to the “Method” course</li><li>Attracting partners and clients through social media</li><li>2 months of support</li>",pnote:"Prices are in tenge. Ruble and dollar amounts are approximate; your bank will convert at its own rate. Access opens after payment and the receipt is sent to your email.",
-qT:"Questions about payment?",qP:"Message us — we will help.",back:"← Home"};
+qT:"Questions about payment?",qP:"Message us — we will help.",back:"← Home",f1:"Public offer",f2:"Refund policy",f3:"Privacy policy",bsub:"· payments",chip:"Russian cards"};
+const KK = {h1:"Қызметтерге онлайн төлем",lead:"Бағдарламаны таңдап, онлайн төлеңіз. Ресейден және басқа елдерден төлем қабылдаймыз — чек email-ге келеді.",
+recv:"Төлем алушы",r1:"Ресейден",r1v:"РФ картасы немесе СБП",r2:"Басқа елдерден",r2v:"«Шетелдік карта»",r3:"Сома",r3v:"таңдалған бағдарлама бойынша",r4:"Чек",r4v:"email-ге",
+pay:"Төлемге өту →",fine:'Төлем қорғалған Robokassa сервисі арқылы жүргізіледі. Батырманы басу арқылы сіз <a href="#oferta" data-go="oferta">жария оферта</a> шарттарын қабылдайсыз.',
+prT:"Бағдарламалар мен бағалар",buy:"Төлеу",
+p1:"Трейдинг курсы",p1p:"<li>Трейдинг бойынша 5 күндік қарқынды оқу</li><li>Нұра және оның командасымен 2 ай тәжірибе</li><li>Апта сайынғы лайв-трейдтер</li><li>Жабық арналарға қолжетімділік</li><li>Курс материалдарына қолжетімділік — 2 ай</li>",
+p1d:"Оқу білім беру сипатында және инвестициялық ұсыныс болып табылмайды.",
+p2:"Сторителлинг: сторис арқылы қыздыру",p2p:"<li>Сторис арқылы аудиторияны қыздыру бойынша онлайн-курс</li><li>Сатылымға жетелейтін сторителлингті қалай құру керек</li><li>Курсқа қолжетімділік — 1 ай</li>",
+p3:"«Метод» — желілік кәсіпкерлерге арналған оқу",p3p:"<li>«Метод» курсына қолжетімділік</li><li>Әлеуметтік желілер арқылы серіктестер мен клиенттер тарту</li><li>2 ай сүйемелдеу</li>",
+pnote:"Бағалар теңгемен көрсетілген. Рубль мен доллардағы сомалар шамамен берілген: төлем кезінде банк оларды өз бағамы бойынша қайта есептейді. Материалдарға қолжетімділік төлемнен кейін ашылады, чек email-ге келеді.",
+howT:"Төлем қалай жүреді",s1:"«Төлемге өту» батырмасын басыңыз",s1p:"Robokassa-ның қорғалған беті ашылады.",
+s2:"Соманы енгізіп, төлем тәсілін таңдаңыз",s2p:"Шетелден төлесеңіз, «Шетелдік карта» таңдаңыз. Банк соманы өз бағамы бойынша айырбастайды.",
+s3:"Чекті алыңыз",s3p:"Кассалық чек email-ге келеді, менеджер сізбен байланысады.",
+qT:"Төлем бойынша сұрақтар бар ма?",qP:"Бізге жазыңыз — көмектесеміз.",back:"← Басты бетке",f1:"Жария оферта",f2:"Қайтару шарттары",f3:"Құпиялылық саясаты",bsub:"· қызметтерге төлем",chip:"РФ карталары"};
 const RU = {}; document.querySelectorAll("#pay [data-t]").forEach(el => RU[el.dataset.t] = el.innerHTML);
 document.querySelectorAll("#pay [data-lang]").forEach(b => b.addEventListener("click", () => {
-  const L = b.dataset.lang === "en" ? EN : RU;
+  const L = b.dataset.lang === "en" ? EN : b.dataset.lang === "kk" ? KK : RU;
+  document.documentElement.lang = b.dataset.lang;
   document.querySelectorAll("#pay [data-lang]").forEach(x => x.classList.toggle("on", x === b));
   document.querySelectorAll("#pay [data-t]").forEach(el => { if (L[el.dataset.t] != null) el.innerHTML = L[el.dataset.t]; });
 }));
