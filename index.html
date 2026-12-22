@@ -51,7 +51,7 @@ body{margin:0}
 <!-- ГЛАВНАЯ -->
 <section class="view on" id="v-home">
 <style>
-#pay .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:center;padding-top:clamp(16px,4vw,48px);padding-bottom:clamp(40px,6vw,72px)}
+#pay .hero{display:block;padding-top:clamp(16px,4vw,48px);padding-bottom:clamp(40px,6vw,72px)}
 #pay .hero h1{font-size:clamp(34px,5vw,52px)}
 #pay .hero p.lead{color:var(--soft);font-size:17px;max-width:30em;margin:18px 0 0}
 #pay .ticket{background:var(--card);border-radius:22px;box-shadow:0 30px 60px -30px rgba(6,34,46,.45);position:relative}
@@ -67,6 +67,7 @@ body{margin:0}
 #pay .ticket .btn{width:100%}
 #pay .ticket .fine{font-size:13px;color:var(--soft);margin:12px 0 0;text-align:center}
 #pay .methods{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+#pay .ru-note{margin:16px 0 0;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--soft);font-size:14px;max-width:38em}
 #pay .chip{font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
 @media(max-width:760px){#pay .hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){#pay .ticket .top{padding:22px 20px 18px}#pay .ticket .bot{padding:4px 20px 22px}#pay .row{font-size:14px}#pay .hero p.lead{font-size:16px}}
@@ -74,23 +75,9 @@ body{margin:0}
 <div class="wrap hero">
   <div>
     <h1 data-t="h1">Оплата услуг онлайн</h1>
-    <p class="lead" data-t="lead">Выберите программу и оплатите её онлайн. Принимаем оплату из России и из других стран — чек придёт на ваш email.</p>
-    <div class="methods"><span class="chip" data-t="chip">Карты РФ</span><span class="chip">СБП</span><span class="chip">SberPay</span><span class="chip">Visa</span><span class="chip">Mastercard</span></div>
-  </div>
-  <div class="ticket" aria-label="Квитанция">
-    <div class="top">
-      <div class="lbl" data-t="recv">Получатель платежа</div>
-      <div class="who" id="tWho">Нура</div>
-      <div class="row"><span data-t="r1">Из России</span><b data-t="r1v">Карта РФ или СБП</b></div>
-      <div class="row"><span data-t="r2">Из других стран</span><b data-t="r2v">«Иностранная карта»</b></div>
-      <div class="row"><span data-t="r3">Сумма</span><b data-t="r3v">по выбранной программе</b></div>
-      <div class="row"><span data-t="r4">Чек</span><b data-t="r4v">на ваш email</b></div>
-    </div>
-    <div class="perf" aria-hidden="true"></div>
-    <div class="bot">
-      <a class="btn btn-main" id="payBtn" href="#" data-t="pay">Перейти к оплате →</a>
-      <p class="fine" data-t="fine">Оплата через защищённый сервис Robokassa. Нажимая кнопку, вы принимаете условия <a href="#oferta" data-go="oferta">публичной оферты</a>.</p>
-    </div>
+    <p class="lead" data-t="lead">Выберите программу ниже и оплатите её онлайн. Чек об оплате придёт на ваш email.</p>
+    <div class="methods"><span class="chip">Visa</span><span class="chip">Mastercard</span></div>
+    <p class="ru-note" data-t="ruNote">Оплата картами российских банков (карты РФ, СБП) в данный момент недоступна.</p>
   </div>
 </div>
 
@@ -127,24 +114,54 @@ body{margin:0}
 #pay .inc{margin:8px 0 4px;padding-left:18px;font-size:15px;flex:1}#pay .inc li{margin:3px 0}
 #pay .disc{font-size:13px!important}
 #pay .price .buy{margin-top:12px;width:100%}
+#pay .price.sel{outline:3px solid var(--acc);outline-offset:-3px}
+#pay .price.sel .buy{background:var(--ink);color:var(--bg);box-shadow:none}
 #pay .pnote{color:var(--soft);font-size:14px;margin:0 0 clamp(40px,6vw,64px);max-width:46em}
 @media(max-width:760px){#pay .prices{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="wrap">
   <h2 style="font-size:clamp(26px,3.5vw,34px);margin-bottom:20px" data-t="prT">Программы и цены</h2>
   <div class="prices">
-    <div class="price"><h3 data-t="p1">Курс по трейдингу</h3><div class="kzt">100 000 ₸</div><div class="alt">≈ 17 700 ₽ · ≈ $220</div>
+    <div class="price"><h3 data-t="p1">Курс по трейдингу</h3><div class="kzt">100 000 ₸</div><div class="alt">≈ $220</div>
       <ul class="inc" data-t="p1p"><li>5-дневное интенсивное обучение трейдингу</li><li>2 месяца практики вместе с Нурой и её командой</li><li>Еженедельные лайв-трейды</li><li>Доступ к закрытым каналам</li><li>Доступ к материалам курса — 2 месяца</li></ul>
       <p class="disc" data-t="p1d">Обучение носит образовательный характер и не является инвестиционной рекомендацией.</p>
-      <a class="btn btn-main buy" href="#" data-product="Курс по трейдингу — 100 000 ₸" data-t="buy">Оплатить</a></div>
-    <div class="price"><h3 data-t="p2">Сторителлинг: прогрев в сторис</h3><div class="kzt">3 900 ₸</div><div class="alt">≈ 690 ₽ · ≈ $9</div>
+      <a class="btn btn-main buy" href="#" data-price="100 000 ₸" data-t="buy">Выбрать</a></div>
+    <div class="price"><h3 data-t="p2">Сторителлинг: прогрев в сторис</h3><div class="kzt">3 900 ₸</div><div class="alt">≈ $9</div>
       <ul class="inc" data-t="p2p"><li>Онлайн-курс по прогреву аудитории через сторис</li><li>Как выстраивать сторителлинг, который ведёт к продаже</li><li>Доступ к курсу — 1 месяц</li></ul>
-      <a class="btn btn-main buy" href="#" data-product="Сторителлинг: прогрев в сторис — 3 900 ₸" data-t="buy">Оплатить</a></div>
-    <div class="price"><h3 data-t="p3">«Метод» — обучение для сетевых предпринимателей</h3><div class="kzt">100 000 ₸</div><div class="alt">≈ 17 700 ₽ · ≈ $220</div>
+      <a class="btn btn-main buy" href="#" data-price="3 900 ₸" data-t="buy">Выбрать</a></div>
+    <div class="price"><h3 data-t="p3">«Метод» — обучение для сетевых предпринимателей</h3><div class="kzt">100 000 ₸</div><div class="alt">≈ $220</div>
       <ul class="inc" data-t="p3p"><li>Доступ к курсу «Метод»</li><li>Привлечение партнёров и клиентов через соцсети</li><li>2 месяца сопровождения</li></ul>
-      <a class="btn btn-main buy" href="#" data-product="«Метод» — обучение для сетевых предпринимателей — 100 000 ₸" data-t="buy">Оплатить</a></div>
+      <a class="btn btn-main buy" href="#" data-price="100 000 ₸" data-t="buy">Выбрать</a></div>
   </div>
-  <p class="pnote" data-t="pnote">Цены указаны в тенге. Суммы в рублях и долларах приблизительные: при оплате банк пересчитает их по своему курсу. Доступ к материалам открывается после оплаты, чек приходит на ваш email.</p>
+  <p class="pnote" data-t="pnote">Цены указаны в тенге. Сумма в долларах приблизительная: при оплате банк пересчитает её по своему курсу. Доступ к материалам открывается после оплаты, чек приходит на ваш email.</p>
+</div>
+
+<style>
+#pay .paysec{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-bottom:clamp(40px,6vw,72px)}
+#pay .paysec h2{font-size:clamp(26px,3.5vw,34px)}
+#pay .paysec .sub{color:var(--soft);margin:10px 0 0}
+#pay .hint{color:var(--bad);font-size:14px;font-weight:600;margin:10px 0 0;text-align:center;display:none}
+#pay .hint.on{display:block}
+@media(max-width:760px){#pay .paysec{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap paysec" id="payBox">
+  <div><h2 data-t="payT">Оплата</h2><p class="sub" data-t="payS">Проверьте выбранную программу и перейдите к оплате.</p><p class="ru-note" data-t="ruNote">Оплата картами российских банков (карты РФ, СБП) в данный момент недоступна.</p></div>
+  <div class="ticket" aria-label="Квитанция">
+    <div class="top">
+      <div class="lbl" data-t="recv">Получатель платежа</div>
+      <div class="who" id="tWho">Нура</div>
+      <div class="row"><span data-t="r1">Программа</span><b id="tProg">не выбрана</b></div>
+      <div class="row"><span data-t="r3">Сумма</span><b id="tSum">—</b></div>
+      <div class="row"><span data-t="r2">Способ оплаты</span><b data-t="r2v">карта Visa / Mastercard</b></div>
+      <div class="row"><span data-t="r4">Чек</span><b data-t="r4v">на ваш email</b></div>
+    </div>
+    <div class="perf" aria-hidden="true"></div>
+    <div class="bot">
+      <a class="btn btn-main" id="payBtn" href="#payBox" data-t="pay">Перейти к оплате →</a>
+      <p class="hint" id="payHint">Сначала выберите программу выше</p>
+      <p class="fine" data-t="fine">Оплата через защищённый сервис Robokassa. Нажимая кнопку, вы принимаете условия <a href="#oferta" data-go="oferta">публичной оферты</a>.</p>
+    </div>
+  </div>
 </div>
 
 <style>
@@ -158,8 +175,8 @@ body{margin:0}
 <div class="wrap">
   <h2 style="font-size:clamp(26px,3.5vw,34px);margin-bottom:20px" data-t="howT">Как проходит оплата</h2>
   <div class="steps">
-    <div class="step"><div class="n">1</div><h3 data-t="s1">Нажмите «Перейти к оплате»</h3><p data-t="s1p">Откроется защищённая страница Robokassa.</p></div>
-    <div class="step"><div class="n">2</div><h3 data-t="s2">Введите сумму и выберите способ</h3><p data-t="s2p">Из-за рубежа выберите «Иностранная карта». Банк спишет сумму с конвертацией.</p></div>
+    <div class="step"><div class="n">1</div><h3 data-t="s1">Выберите программу</h3><p data-t="s1p">Нажмите «Выбрать» под нужной программой.</p></div>
+    <div class="step"><div class="n">2</div><h3 data-t="s2">Перейдите к оплате</h3><p data-t="s2p">Откроется защищённая страница Robokassa — оплатите картой Visa или Mastercard.</p></div>
     <div class="step"><div class="n">3</div><h3 data-t="s3">Получите чек</h3><p data-t="s3p">Кассовый чек придёт на email, а менеджер свяжется с вами.</p></div>
   </div>
 </div>
@@ -244,13 +261,33 @@ $("#cBtns").innerHTML = (wa ? `<a class="btn" href="${wa}" target="_blank" rel="
   `<span style="align-self:center;opacity:.8">${E.email}</span>`;
 
 const pay = $("#payBtn");
-if (C.payUrl) { pay.href = C.payUrl; pay.target = "_blank"; pay.rel = "noopener"; }
-else if (wa) { pay.href = wa + "?text=" + encodeURIComponent("Здравствуйте! Хочу оплатить услугу."); pay.target = "_blank"; pay.rel = "noopener"; }
-document.querySelectorAll("#pay .buy").forEach(b => {
-  if (C.payUrl) b.href = C.payUrl;
-  else if (wa) b.href = wa + "?text=" + encodeURIComponent("Здравствуйте! Хочу оплатить: " + b.dataset.product);
-  b.target = "_blank"; b.rel = "noopener";
-});
+let LANG = "ru", chosen = null;
+const DYN = {ru:{none:"не выбрана",sel:"Выбрано ✓",hint:"Сначала выберите программу выше",msg:"Здравствуйте! Хочу оплатить: "},
+ kk:{none:"таңдалмаған",sel:"Таңдалды ✓",hint:"Алдымен жоғарыдан бағдарламаны таңдаңыз",msg:"Сәлеметсіз бе! Төлегім келеді: "},
+ en:{none:"not selected",sel:"Selected ✓",hint:"Please choose a program above first",msg:"Hello! I would like to pay for: "}};
+function refresh() {
+  const d = DYN[LANG];
+  document.querySelectorAll("#pay .price").forEach(c => {
+    const on = c === chosen; c.classList.toggle("sel", on);
+    if (on) c.querySelector(".buy").textContent = d.sel;
+  });
+  $("#tProg").textContent = chosen ? chosen.querySelector("h3").textContent : d.none;
+  $("#tSum").textContent = chosen ? chosen.querySelector(".buy").dataset.price : "—";
+  $("#payHint").textContent = d.hint;
+  if (!chosen) { pay.href = "#payBox"; pay.removeAttribute("target"); return; }
+  $("#payHint").classList.remove("on");
+  const label = chosen.querySelector("h3").textContent + " — " + chosen.querySelector(".buy").dataset.price;
+  pay.href = C.payUrl || (wa ? wa + "?text=" + encodeURIComponent(d.msg + label) : "#payBox");
+  pay.target = "_blank"; pay.rel = "noopener";
+}
+document.querySelectorAll("#pay .buy").forEach(b => b.addEventListener("click", e => {
+  e.preventDefault();
+  chosen = b.closest(".price");
+  document.querySelectorAll("#pay .buy").forEach(x => { if (x !== b) x.innerHTML = (LANG === "ru" ? RU : LANG === "kk" ? KK : EN).buy; });
+  refresh();
+  $("#payBox").scrollIntoView({behavior: "smooth", block: "start"});
+}));
+pay.addEventListener("click", e => { if (!chosen) { e.preventDefault(); $("#payHint").classList.add("on"); document.querySelector("#pay .prices").scrollIntoView({behavior: "smooth", block: "start"}); } });
 
 const DOCS = {
 oferta: `<h1>Публичная оферта</h1><p class="ed">на оказание информационно-консультационных услуг · редакция от ${E.date}</p>
@@ -264,7 +301,7 @@ oferta: `<h1>Публичная оферта</h1><p class="ed">на оказан
 <p>2.3. Исполнитель не гарантирует достижение Заказчиком конкретного результата, так как он зависит от действий самого Заказчика.</p>
 <h3>3. Стоимость и порядок оплаты</h3>
 <p>3.1. Стоимость Услуг указана на сайте в тенге. Суммы в других валютах приведены справочно; списание производится по курсу банка Заказчика.</p>
-<p>3.2. Оплата производится онлайн через платёжный сервис Robokassa банковской картой, через СБП или другими доступными способами.</p>
+<p>3.2. Оплата производится онлайн через платёжный сервис Robokassa банковской картой Visa или Mastercard либо другими доступными способами.</p>
 <p>3.3. Обязательство по оплате считается исполненным с момента поступления средств Исполнителю. Кассовый чек направляется на email Заказчика.</p>
 <h3>4. Права и обязанности сторон</h3>
 <p>4.1. Исполнитель обязуется оказать Услуги в согласованном объёме и сроки.</p>
@@ -340,7 +377,7 @@ recv:"Payee",r1:"From Russia",r1v:"Russian card or SBP",r2:"From other countries
 pay:"Proceed to payment →",fine:"Secure payment via Robokassa. By clicking the button you accept the public offer.",howT:"How it works",
 s1:"Click “Proceed to payment”",s1p:"A secure Robokassa page will open.",s2:"Enter the amount and choose a method",s2p:"From abroad, choose “Foreign card”. Your bank will convert the amount.",
 s3:"Get your receipt",s3p:"The receipt is sent to your email and the manager will contact you.",prT:"Programs and prices",buy:"Pay",p1:"Trading course",p1p:"<li>5-day intensive trading course</li><li>2 months of practice with Nura and her team</li><li>Weekly live trades</li><li>Access to private channels</li><li>Access to course materials — 2 months</li>",p1d:"The training is educational and is not investment advice.",p2:"Storytelling: Stories warm-up",p2p:"<li>Online course on warming up your audience through Stories</li><li>How to build storytelling that leads to sales</li><li>Course access — 1 month</li>",p3:"“Method” — training for network entrepreneurs",p3p:"<li>Access to the “Method” course</li><li>Attracting partners and clients through social media</li><li>2 months of support</li>",pnote:"Prices are in tenge. Ruble and dollar amounts are approximate; your bank will convert at its own rate. Access opens after payment and the receipt is sent to your email.",
-qT:"Questions about payment?",qP:"Message us — we will help.",back:"← Home",f1:"Public offer",f2:"Refund policy",f3:"Privacy policy",bsub:"· payments",chip:"Russian cards"};
+qT:"Questions about payment?",qP:"Message us — we will help.",back:"← Home",f1:"Public offer",f2:"Refund policy",f3:"Privacy policy",bsub:"· payments",chip:"Russian cards",lead:"Choose a program below and pay online. The receipt will be sent to your email.",ruNote:"Payments with Russian bank cards (RF cards, SBP) are currently unavailable.",r1:"Program",r2:"Payment method",r2v:"Visa / Mastercard card",r3:"Amount",payT:"Payment",payS:"Check your selected program and proceed to payment.",buy:"Select",s1:"Choose a program",s1p:"Click “Select” under the program you need.",s2:"Proceed to payment",s2p:"A secure Robokassa page will open — pay with a Visa or Mastercard card.",pnote:"Prices are in tenge. The dollar amount is approximate; your bank will convert at its own rate. Access opens after payment and the receipt is sent to your email."};
 const KK = {spkL:"Спикер туралы",spkN:"Кубанычбек қызы Нұржұлдыз (Нұра)",spkR:"6 жылдық тәжірибесі бар маркетолог · трейдер · инвестор · коуч",spkB:"Нұра сарапшыларға әлеуметтік желілерде жылжыту мен сатылымды құруға көмектеседі, сондай-ақ трейдингті нөлден үйретеді. Сайттағы барлық бағдарламалар авторлық — оларды Нұра өз командасымен бірге жеке өзі жүргізеді.",spkF:"Табысы 1 000 000 ₸-ден асатын 100-ден астам сарапшыны өсірді",h1:"Қызметтерге онлайн төлем",lead:"Бағдарламаны таңдап, онлайн төлеңіз. Ресейден және басқа елдерден төлем қабылдаймыз — чек email-ге келеді.",
 recv:"Төлем алушы",r1:"Ресейден",r1v:"РФ картасы немесе СБП",r2:"Басқа елдерден",r2v:"«Шетелдік карта»",r3:"Сома",r3v:"таңдалған бағдарлама бойынша",r4:"Чек",r4v:"email-ге",
 pay:"Төлемге өту →",fine:'Төлем қорғалған Robokassa сервисі арқылы жүргізіледі. Батырманы басу арқылы сіз <a href="#oferta" data-go="oferta">жария оферта</a> шарттарын қабылдайсыз.',
@@ -353,14 +390,16 @@ pnote:"Бағалар теңгемен көрсетілген. Рубль мен
 howT:"Төлем қалай жүреді",s1:"«Төлемге өту» батырмасын басыңыз",s1p:"Robokassa-ның қорғалған беті ашылады.",
 s2:"Соманы енгізіп, төлем тәсілін таңдаңыз",s2p:"Шетелден төлесеңіз, «Шетелдік карта» таңдаңыз. Банк соманы өз бағамы бойынша айырбастайды.",
 s3:"Чекті алыңыз",s3p:"Кассалық чек email-ге келеді, менеджер сізбен байланысады.",
-qT:"Төлем бойынша сұрақтар бар ма?",qP:"Бізге жазыңыз — көмектесеміз.",back:"← Басты бетке",f1:"Жария оферта",f2:"Қайтару шарттары",f3:"Құпиялылық саясаты",bsub:"· қызметтерге төлем",chip:"РФ карталары"};
+qT:"Төлем бойынша сұрақтар бар ма?",qP:"Бізге жазыңыз — көмектесеміз.",back:"← Басты бетке",f1:"Жария оферта",f2:"Қайтару шарттары",f3:"Құпиялылық саясаты",bsub:"· қызметтерге төлем",chip:"РФ карталары",lead:"Төменнен бағдарламаны таңдап, онлайн төлеңіз. Чек email-ге келеді.",ruNote:"Ресей банктерінің карталарымен (РФ карталары, СБП) төлем қазіргі уақытта қолжетімсіз.",r1:"Бағдарлама",r2:"Төлем тәсілі",r2v:"Visa / Mastercard картасы",r3:"Сома",payT:"Төлем",payS:"Таңдалған бағдарламаны тексеріп, төлемге өтіңіз.",buy:"Таңдау",s1:"Бағдарламаны таңдаңыз",s1p:"Қажетті бағдарламаның астындағы «Таңдау» батырмасын басыңыз.",s2:"Төлемге өтіңіз",s2p:"Robokassa-ның қорғалған беті ашылады — Visa немесе Mastercard картасымен төлеңіз.",pnote:"Бағалар теңгемен көрсетілген. Доллардағы сома шамамен берілген: банк оны өз бағамы бойынша есептейді. Материалдарға қолжетімділік төлемнен кейін ашылады, чек email-ге келеді."};
 const RU = {}; document.querySelectorAll("#pay [data-t]").forEach(el => RU[el.dataset.t] = el.innerHTML);
 document.querySelectorAll("#pay [data-lang]").forEach(b => b.addEventListener("click", () => {
   const L = b.dataset.lang === "en" ? EN : b.dataset.lang === "kk" ? KK : RU;
   document.documentElement.lang = b.dataset.lang;
   document.querySelectorAll("#pay [data-lang]").forEach(x => x.classList.toggle("on", x === b));
   document.querySelectorAll("#pay [data-t]").forEach(el => { if (L[el.dataset.t] != null) el.innerHTML = L[el.dataset.t]; });
+  LANG = b.dataset.lang; refresh();
 }));
+refresh();
 }
 </script>
 </body>
